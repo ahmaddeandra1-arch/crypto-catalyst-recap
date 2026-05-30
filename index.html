@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRYPTO CATALYST — Trading Recap 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050810;
+      --bg2: #080d1a;
+      --bg3: #0d1525;
+      --gold: #f0a500;
+      --gold2: #ffc740;
+      --green: #00e5a0;
+      --red: #ff4d6d;
+      --blue: #3d8bff;
+      --text: #e8eaf6;
+      --muted: #6b7a99;
+      --border: rgba(255,255,255,0.06);
+      --card: rgba(13,21,37,0.85);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── GRID BG ─── */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(240,165,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240,165,0,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── GLOW ORBS ─── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb-1 { width: 500px; height: 500px; background: rgba(240,165,0,0.06); top: -100px; left: -100px; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(0,229,160,0.04); bottom: 20%; right: -100px; animation-delay: -4s; }
+    .orb-3 { width: 300px; height: 300px; background: rgba(61,139,255,0.04); top: 50%; left: 30%; animation-delay: -2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* ─── WRAPPER ─── */
+    .wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ─── HERO ─── */
+    header {
+      position: relative;
+      z-index: 1;
+      padding: 80px 24px 60px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(240,165,0,0.1);
+      border: 1px solid rgba(240,165,0,0.3);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .badge::before { content: '◆'; font-size: 8px; }
+
+    h1.hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(42px, 8vw, 88px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -3px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1.hero-title .accent { color: var(--gold); }
+    h1.hero-title .dim { color: var(--muted); }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 20px;
+      letter-spacing: 0.5px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-sub strong { color: var(--text); }
+
+    .divider-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 32px auto;
+    }
+
+    /* ─── YEAR STATS BAR ─── */
+    .year-stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 40px 0 60px;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .stat-box {
+      background: var(--card);
+      padding: 24px 12px;
+      text-align: center;
+      transition: background 0.3s;
+      min-width: 0;
+    }
+    .stat-box:hover { background: rgba(240,165,0,0.05); }
+    .stat-box .val {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+    .stat-box .val.gold { color: var(--gold); }
+    .stat-box .val.green { color: var(--green); }
+    .stat-box .val.red { color: var(--red); }
+    .stat-box .val.blue { color: var(--blue); }
+    .stat-box .lbl {
+      font-size: clamp(9px, 1.5vw, 11px);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.3;
+    }
+
+    /* ─── SECTION ─── */
+    section { margin-bottom: 64px; animation: fadeUp 0.5s ease both; }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .sec-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .sec-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* ─── MONTH CARD ─── */
+    .month-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      transition: border-color 0.3s, transform 0.3s;
+      backdrop-filter: blur(10px);
+    }
+    .month-card:hover {
+      border-color: rgba(240,165,0,0.25);
+      transform: translateY(-2px);
+    }
+
+    .month-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      cursor: pointer;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .month-info { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+
+    .month-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .month-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .month-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .month-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-win { background: rgba(0,229,160,0.12); color: var(--green); border: 1px solid rgba(0,229,160,0.2); }
+    .pill-loss { background: rgba(255,77,109,0.12); color: var(--red); border: 1px solid rgba(255,77,109,0.2); }
+    .pill-wr { background: rgba(240,165,0,0.12); color: var(--gold); border: 1px solid rgba(240,165,0,0.25); }
+
+    .chevron {
+      color: var(--muted);
+      font-size: 13px;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .month-card.open .chevron { transform: rotate(180deg); }
+
+    /* ─── TRADE LIST ─── */
+    .trade-body {
+      display: none;
+      padding: 0 16px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .month-card.open .trade-body { display: block; }
+
+    .trade-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      font-size: 13px;
+      transition: background 0.2s;
+      width: 100%;
+      min-width: 0;
+    }
+    .trade-item:hover { background: rgba(255,255,255,0.04); }
+
+    .trade-icon { font-size: 14px; flex-shrink: 0; }
+    .trade-name { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+    .trade-dir {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .dir-long { background: rgba(0,229,160,0.15); color: var(--green); }
+    .dir-short { background: rgba(255,77,109,0.15); color: var(--red); }
+    .trade-result { margin-left: auto; font-size: 11px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+
+    /* ─── WINRATE BAR ─── */
+    .wr-bar-wrap { margin-top: 20px; }
+    .wr-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .wr-bar-track {
+      height: 6px;
+      background: rgba(255,77,109,0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .wr-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      transition: width 1s ease;
+    }
+
+    /* ─── WINRATE CHART ─── */
+    .chart-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+    }
+    .chart-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 160px;
+      padding: 0 4px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      height: 100%;
+    }
+    .bar-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .bar-fill {
+      width: 100%;
+      border-radius: 8px 8px 0 0;
+      min-height: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: height 1s ease;
+    }
+    .bar-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), transparent);
+    }
+    .bar-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 40px 24px 60px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+    footer .brand {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    /* ─── ANIM ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5,8,16,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--gold);
+      letter-spacing: -0.5px;
+    }
+    .nav-brand span { color: var(--text); }
+    .nav-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 2px;
+    }
+
+    /* ─── SUMMARY TABLE ─── */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .summary-table th {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .summary-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .summary-table .mn { font-family: 'Syne', sans-serif; font-weight: 700; }
+    .summary-table .wr-cell { font-family: 'Space Mono', monospace; font-weight: 700; }
+
+    .trend-up { color: var(--green); }
+    .trend-dn { color: var(--red); }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .wrap { padding: 0 14px; }
+      header { padding: 50px 14px 40px; }
+
+      /* Stats: 2x2 + 1 bottom center on mobile */
+      .year-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      /* Last stat box full width on mobile if odd */
+      .stat-box:last-child:nth-child(odd) {
+        grid-column: span 2;
+      }
+      .stat-box { padding: 20px 10px; }
+      .stat-box .val { font-size: 28px; }
+      .stat-box .lbl { font-size: 10px; letter-spacing: 0.5px; }
+
+      /* Month header: stack pills below info */
+      .month-header { padding: 14px 14px; gap: 10px; }
+      .month-pills { width: 100%; justify-content: flex-start; }
+      .month-name { font-size: 15px; }
+
+      /* Trade grid: single column on small screens */
+      .trade-grid { grid-template-columns: 1fr; }
+      .trade-body { padding: 0 12px 16px; }
+
+      /* Bar chart */
+      .bar-chart { height: 120px; gap: 6px; }
+      .bar-val { font-size: 10px; }
+      .bar-lbl { font-size: 10px; }
+
+      /* Summary table: smaller text */
+      .summary-table th, .summary-table td { padding: 10px 10px; font-size: 12px; }
+
+      /* Nav */
+      nav { padding: 12px 16px; }
+      .nav-brand { font-size: 14px; }
+    }
+
+    @media (max-width: 400px) {
+      .year-stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-box .val { font-size: 24px; }
+      .trade-grid { grid-template-columns: 1fr; }
+      h1.hero-title { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">CRYPTO<span> CATALYST</span></div>
+  <div class="nav-tag">TRADING RECAP 2026</div>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="wrap">
+    <div class="badge">Futures Trading · Recap Tahunan 2026</div>
+    <h1 class="hero-title">
+      <span class="dim">By</span> <span class="accent">Andra</span><br/>
+      <span style="font-size:0.55em; letter-spacing:-1px; color:var(--muted);">CRYPTO CATALYST</span>
+    </h1>
+    <p class="hero-sub">Rekap signal trading futures · Januari — Mei 2026 · <strong>Discord Community</strong></p>
+    <div class="divider-line"></div>
+
+    <!-- YEARLY STATS -->
+    <div class="year-stats">
+      <div class="stat-box">
+        <div class="val gold">72</div>
+        <div class="lbl">Total Trade</div>
+      </div>
+      <div class="stat-box">
+        <div class="val green">56</div>
+        <div class="lbl">Total Win ✅</div>
+      </div>
+      <div class="stat-box">
+        <div class="val red">17</div>
+        <div class="lbl">Total Loss ❌</div>
+      </div>
+      <div class="stat-box">
+        <div class="val gold">76.7%</div>
+        <div class="lbl">Avg Winrate</div>
+      </div>
+      <div class="stat-box">
+        <div class="val blue">5</div>
+        <div class="lbl">Bulan Aktif</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ── SECTION: REKAP BULANAN ── -->
+  <section>
+    <div class="sec-header">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Rekap Per Bulan</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- JANUARI -->
+    <div class="month-card" onclick="toggle(this)">
+      <div class="month-header">
+        <div class="month-info">
+          <div class="month-icon" style="background:rgba(240,165,0,0.1);">📅</div>
+          <div>
+            <div class="month-name">Januari 2026</div>
+            <div class="month-desc">21 trade · Bulan terbaik pertama</div>
+          </div>
+        </div>
+        <div class="month-pills">
+          <span class="pill pill-win">✅ 17 Win</span>
+          <span class="pill pill-loss">❌ 4 Loss</span>
+          <span class="pill pill-wr">🎯 81%</span>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="trade-body">
+        <div class="wr-bar-wrap">
+          <div class="wr-bar-label"><span>Win Rate</span><span style="color:var(--gold);font-weight:700;">80.95%</span></div>
+          <div class="wr-bar-track"><div class="wr-bar-fill" style="width:80.95%"></div></div>
+        </div>
+        <div class="trade-grid">
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$FORM</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$PIPPIN</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$ZEN</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$RIVER</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$PORTAL</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP2</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$POWER</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$SEN</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$GRIFAIN</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$GUN</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$BANANA</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$KGEN</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$SKYAI</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP3</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$LAB</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$XAN</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$FHE</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$ZKP</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$BLESS</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$XAI</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$NIGHT</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$HANA</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$OL</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">Full TP</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEBRUARI -->
+    <div class="month-card" onclick="toggle(this)">
+      <div class="month-header">
+        <div class="month-info">
+          <div class="month-icon" style="background:rgba(0,229,160,0.08);">📅</div>
+          <div>
+            <div class="month-name">Februari 2026</div>
+            <div class="month-desc">17 trade · Winrate tertinggi</div>
+          </div>
+        </div>
+        <div class="month-pills">
+          <span class="pill pill-win">✅ 15 Win</span>
+          <span class="pill pill-loss">❌ 2 Loss</span>
+          <span class="pill pill-wr">🎯 88%</span>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="trade-body">
+        <div class="wr-bar-wrap">
+          <div class="wr-bar-label"><span>Win Rate</span><span style="color:var(--gold);font-weight:700;">88.23%</span></div>
+          <div class="wr-bar-track"><div class="wr-bar-fill" style="width:88.23%"></div></div>
+        </div>
+        <div class="trade-grid">
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$MON</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$HYPE</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP2</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$MANTA</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$GUN</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP2</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$SPACE</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$ARIA</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$DOGE</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$JELLY</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$PIPPIN</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP2</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$NOM</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$YGG</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$ZKP</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$RESOLV</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$GIIGLE</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$ADA</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP2</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$ARC</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$MELANIA</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">Full TP</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARET -->
+    <div class="month-card" onclick="toggle(this)">
+      <div class="month-header">
+        <div class="month-info">
+          <div class="month-icon" style="background:rgba(61,139,255,0.08);">📅</div>
+          <div>
+            <div class="month-name">Maret 2026</div>
+            <div class="month-desc">8 trade · Volume terendah</div>
+          </div>
+        </div>
+        <div class="month-pills">
+          <span class="pill pill-win">✅ 5 Win</span>
+          <span class="pill pill-loss">❌ 3 Loss</span>
+          <span class="pill pill-wr">🎯 62%</span>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="trade-body">
+        <div class="wr-bar-wrap">
+          <div class="wr-bar-label"><span>Win Rate</span><span style="color:var(--gold);font-weight:700;">62.5%</span></div>
+          <div class="wr-bar-track"><div class="wr-bar-fill" style="width:62.5%"></div></div>
+        </div>
+        <div class="trade-grid">
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$ADA</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP2</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$GPS</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$AR</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$APR</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$PLUME</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$HYPE</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$SHIB</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP2</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$CC</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">Full TP</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APRIL -->
+    <div class="month-card" onclick="toggle(this)">
+      <div class="month-header">
+        <div class="month-info">
+          <div class="month-icon" style="background:rgba(255,199,64,0.08);">📅</div>
+          <div>
+            <div class="month-name">April 2026</div>
+            <div class="month-desc">14 trade · Rebound kuat</div>
+          </div>
+        </div>
+        <div class="month-pills">
+          <span class="pill pill-win">✅ 11 Win</span>
+          <span class="pill pill-loss">❌ 3 Loss</span>
+          <span class="pill pill-wr">🎯 78.6%</span>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="trade-body">
+        <div class="wr-bar-wrap">
+          <div class="wr-bar-label"><span>Win Rate</span><span style="color:var(--gold);font-weight:700;">78.57%</span></div>
+          <div class="wr-bar-track"><div class="wr-bar-fill" style="width:78.57%"></div></div>
+        </div>
+        <div class="trade-grid">
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$HYPE</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP3</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$CC</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$KAS</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$RIVER</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$LIT</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP3</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$ZAMA</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$SAPIEN</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$CHILGUY</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$SIREN</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$RAVE</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$KAIA</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP2</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$ZEREBRO</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP2</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$KGEN</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$BASED</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP2</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEI -->
+    <div class="month-card" onclick="toggle(this)">
+      <div class="month-header">
+        <div class="month-info">
+          <div class="month-icon" style="background:rgba(255,77,109,0.08);">📅</div>
+          <div>
+            <div class="month-name">Mei 2026</div>
+            <div class="month-desc">14 trade · Pasar volatile</div>
+          </div>
+        </div>
+        <div class="month-pills">
+          <span class="pill pill-win">✅ 8 Win</span>
+          <span class="pill pill-loss">❌ 6 Loss</span>
+          <span class="pill pill-wr">🎯 57%</span>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="trade-body">
+        <div class="wr-bar-wrap">
+          <div class="wr-bar-label"><span>Win Rate</span><span style="color:var(--gold);font-weight:700;">57.14%</span></div>
+          <div class="wr-bar-track"><div class="wr-bar-fill" style="width:57.14%"></div></div>
+        </div>
+        <div class="trade-grid">
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$BABY</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$RECAL</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP3</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$XAN</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$ICP</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$SFP</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP2</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$HYPE</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$VIRTUAL</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP1</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$KAIA</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$TAKE</span><span class="trade-dir dir-short">SHORT</span><span class="trade-result">TP2</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$RIVER</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$EVAA</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$TIA</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">Full TP</span></div>
+          <div class="trade-item"><span class="trade-icon">✅</span><span class="trade-name">$ASTER</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">TP3</span></div>
+          <div class="trade-item"><span class="trade-icon">❌</span><span class="trade-name">$SUI</span><span class="trade-dir dir-long">LONG</span><span class="trade-result">SL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION: CHART ── -->
+  <section>
+    <div class="sec-header">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Grafik Winrate Bulanan</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="chart-section">
+      <div class="chart-title">Win Rate (%) per Bulan — 2026</div>
+      <div class="bar-chart">
+        <div class="bar-col">
+          <div class="bar-val">81%</div>
+          <div class="bar-fill" style="height:81%;background:linear-gradient(180deg,#f0a500,#ffc740cc);"></div>
+          <div class="bar-lbl">Jan</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">88%</div>
+          <div class="bar-fill" style="height:88%;background:linear-gradient(180deg,#00e5a0,#00e5a0cc);"></div>
+          <div class="bar-lbl">Feb</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">62%</div>
+          <div class="bar-fill" style="height:62%;background:linear-gradient(180deg,#3d8bff,#3d8bffcc);"></div>
+          <div class="bar-lbl">Mar</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">79%</div>
+          <div class="bar-fill" style="height:79%;background:linear-gradient(180deg,#f0a500,#ffc740cc);"></div>
+          <div class="bar-lbl">Apr</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-val">57%</div>
+          <div class="bar-fill" style="height:57%;background:linear-gradient(180deg,#ff4d6d,#ff4d6dcc);"></div>
+          <div class="bar-lbl">Mei</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION: SUMMARY TABLE ── -->
+  <section>
+    <div class="sec-header">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Ringkasan Statistik</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="chart-section" style="padding:0;overflow:hidden;">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>Bulan</th>
+            <th>Total Trade</th>
+            <th>Win</th>
+            <th>Loss</th>
+            <th>Win Rate</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mn">Januari</td>
+            <td>21</td>
+            <td style="color:var(--green)">17</td>
+            <td style="color:var(--red)">4</td>
+            <td class="wr-cell" style="color:var(--gold)">80.95%</td>
+            <td class="trend-up">↑ Kuat</td>
+          </tr>
+          <tr>
+            <td class="mn">Februari</td>
+            <td>17</td>
+            <td style="color:var(--green)">15</td>
+            <td style="color:var(--red)">2</td>
+            <td class="wr-cell" style="color:var(--green)">88.23% 🏆</td>
+            <td class="trend-up">↑ Terbaik</td>
+          </tr>
+          <tr>
+            <td class="mn">Maret</td>
+            <td>8</td>
+            <td style="color:var(--green)">5</td>
+            <td style="color:var(--red)">3</td>
+            <td class="wr-cell" style="color:var(--blue)">62.50%</td>
+            <td class="trend-dn">↓ Turun</td>
+          </tr>
+          <tr>
+            <td class="mn">April</td>
+            <td>14</td>
+            <td style="color:var(--green)">11</td>
+            <td style="color:var(--red)">3</td>
+            <td class="wr-cell" style="color:var(--gold)">78.57%</td>
+            <td class="trend-up">↑ Rebound</td>
+          </tr>
+          <tr>
+            <td class="mn">Mei</td>
+            <td>14</td>
+            <td style="color:var(--green)">8</td>
+            <td style="color:var(--red)">6</td>
+            <td class="wr-cell" style="color:var(--red)">57.14%</td>
+            <td class="trend-dn">↓ Volatile</td>
+          </tr>
+          <tr style="background:rgba(240,165,0,0.04);border-top:1px solid rgba(240,165,0,0.2);">
+            <td class="mn" style="color:var(--gold)">TOTAL</td>
+            <td style="font-weight:700">74</td>
+            <td style="color:var(--green);font-weight:700">56</td>
+            <td style="color:var(--red);font-weight:700">18</td>
+            <td class="wr-cell" style="color:var(--gold);font-size:15px">75.68%</td>
+            <td style="color:var(--gold)">◆ 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="divider-line" style="margin-bottom:24px;"></div>
+    <span class="brand">CRYPTO CATALYST</span>
+    <p>By <strong>Andra</strong> · Trading Futures Recap 2026</p>
+    <p style="margin-top:8px;font-size:11px;">Disclaimer: Rekap ini bukan financial advice. Always DYOR.</p>
+  </div>
+</footer>
+
+<script>
+  function toggle(card) {
+    card.classList.toggle('open');
+  }
+
+  // Animate bars on load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.bar-fill').forEach((bar, i) => {
+      const h = bar.style.height;
+      bar.style.height = '0';
+      setTimeout(() => { bar.style.height = h; }, 200 + i * 100);
+    });
+  });
+</script>
+</body>
+</html>
